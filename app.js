@@ -74,8 +74,8 @@
       }else incomplete++;
     }
     el("gross").textContent=money.format(gross);
-    el("balance").textContent=money.format(Math.abs(net));
-    el("balanceDirection").textContent=net>0.005 ? "Janne → Popke" : net<-.005 ? "Popke → Janne" : "Geen openstaand saldo op ingevulde richtingen";
+    el("balance").textContent=money.format(Math.round(net*100)/100);
+    el("balanceDirection").textContent=net>0.005 ? "Popke moet Janne betalen" : net<-.005 ? "Janne moet Popke betalen" : "Geen openstaand saldo op ingevulde richtingen";
     el("incomplete").textContent=String(incomplete);
     el("count").textContent="("+records.length+")";
     const q=el("search").value.toLocaleLowerCase("nl").trim();
@@ -94,7 +94,7 @@
       name.textContent=r.description||"(Geen omschrijving)";
       const meta=document.createElement("div");meta.className="entry-meta";
       const tag=document.createElement("span");tag.className="tag"+(direction(r)?"":" warn");
-      tag.textContent=direction(r)?r.from+" → "+r.to:"Richting onbekend";
+      tag.textContent=direction(r)===1?"Janne betaalt voor Popke · tegoed +":direction(r)===-1?"Popke betaalt aan/voor Janne · tegoed −":"Richting onbekend";
       const date=document.createElement("span");date.textContent=(r.date||"Geen datum")+" · Rij "+r.rowNumber;
       meta.append(tag,date);left.append(name,meta);
       const right=document.createElement("div");
@@ -230,7 +230,7 @@
     const amount=parseMoney(el("amount").value);
     if(!description){say("Vul een omschrijving in.","error");return;}
     if(!Number.isFinite(amount)){say("Vul een geldig bedrag in.","error");return;}
-    if(from && to && from===to){say("Van en Naar kunnen niet dezelfde persoon zijn.","error");return;}
+    if(from && to && from===to){say("Betaler en begunstigde kunnen niet dezelfde persoon zijn.","error");return;}
     const values=[[date,description,from,to,amount]];
     setBusy(true);
     try{
