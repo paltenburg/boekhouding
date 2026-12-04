@@ -39,8 +39,8 @@
   <section id="workspace" hidden>
     <div class="stats">
       <div class="panel"><div class="stat-label">Tegoed Janne bij Popke</div><div class="stat-value" id="balance">€ 0,00</div><div class="stat-note" id="balanceDirection">Saldo nog niet berekend</div></div>
-      <div class="panel"><div class="stat-label">Totaal bedragen</div><div class="stat-value" id="gross">€ 0,00</div><div class="stat-note">Inclusief posten zonder richting</div></div>
-      <div class="panel"><div class="stat-label">Zonder richting</div><div class="stat-value" id="incomplete">0</div><div class="stat-note">Niet meegenomen in verrekening</div></div>
+      <div class="panel"><div class="stat-label">Totaal bedragen</div><div class="stat-value" id="gross">€ 0,00</div><div class="stat-note">Som van alle geldige bedragen</div></div>
+      <div class="panel"><div class="stat-label">Niet verrekend</div><div class="stat-value" id="incomplete">0</div><div class="stat-note">Niet meegenomen in verrekening</div></div>
     </div>
     <div class="layout">
       <section class="panel editor">
@@ -53,7 +53,7 @@
             <label>Voor / aan <select id="to"><option value="">Niet ingevuld</option><option>Janne</option><option selected>Popke</option></select></label>
           </div>
           <label>Bedrag (€) <input id="amount" type="text" required inputmode="decimal" placeholder="25,00"></label>
-          <p class="hint">Janne betaalt voor Popke: tegoed stijgt. Popke betaalt aan Janne terug of betaalt voor Janne: tegoed daalt. Onbekende richtingen tellen niet mee.</p>
+          <p class="hint">Janne betaalt voor Popke: tegoed stijgt. Popke betaalt aan Janne terug of betaalt voor Janne: tegoed daalt. Bestaande bedragen zonder ingevulde richting tellen ook als door Janne voorgeschoten.</p>
           <div class="row"><button class="primary" id="saveEntry" type="submit">Toevoegen</button><button id="cancelEdit" type="button" hidden>Annuleren</button></div>
         </form>
       </section>
