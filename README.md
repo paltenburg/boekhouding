@@ -34,7 +34,7 @@ Geen client secret opnemen in GitHub. Er worden geen toegangstokens in localStor
 ## Functionaliteit en beperkingen
 
 - Leest bestaande posten uit Sheet1!C1:G999 (kolommen Datum, Omschrijving, Van, Naar, Bedrag).
-- Toont totaal van alle bedragen, plus een richtingssaldo Janne → Popke / Popke → Janne. Ontbrekende richting telt niet mee in het richtingssaldo.
+- Toont Jannes tegoed bij Popke als getekend saldo: Janne betaalt voor Popke (Van=Janne, Naar=Popke) verhoogt het tegoed; Popke betaalt aan/voor Janne (Van=Popke, Naar=Janne) verlaagt het tegoed. Positief betekent dat Popke Janne moet betalen. Nieuwe posten staan standaard op Janne voor Popke. Ontbrekende richting telt niet mee in het saldo.
 - Bewerkt uitsluitend de betreffende rij in C:G. De bestaande totaalformule in kolom B blijft intact.
 - Voegt nieuwe regels atomair toe via spreadsheets.batchUpdate/appendCells, met lege A:B-cellen en de vijf gegevensvelden exact in C:G. Geen table-autodetectie door values.append. Nieuwe bedragen krijgen valutaopmaak.
 - Een rij verwijderen wist C:G zonder de overige rijen te verschuiven; bestaande celdata in deze kolommen gaat dan verloren.
