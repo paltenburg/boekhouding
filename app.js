@@ -6,7 +6,6 @@
   const OAUTH_CLIENT_ID = "863743465904-f094ldsh5fulj0i6lb0snlq7uhg1d9gk.apps.googleusercontent.com";
   const SCOPE = "https://www.googleapis.com/auth/spreadsheets";
   const TAB = "Sheet1";
-  const MAX_ROW = 999;
   const money = new Intl.NumberFormat("nl-NL", {style:"currency",currency:"EUR"});
   let accessToken = "";
   let accessExpires = 0;
@@ -42,8 +41,11 @@
     return m ? m[1] : (/^[A-Za-z0-9_-]{15,}$/.test(s) ? s : "");
   }
   function direction(row){
-    return (row.from==="Janne" && row.to==="Popke") ? 1 :
-           (row.from==="Popke" && row.to==="Janne") ? -1 : 0;
+    if(row.from==="Popke" && row.to==="Janne") return -1;
+    if(row.from==="Janne" && row.to==="Popke") return 1;
+    // Existing undirected amounts are advances paid by Janne for Popke.
+    if(Number.isFinite(row.amount) && !row.from && !row.to) return 1;
+    return 0;
   }
   function rowFromValues(row, rowNumber){
     const a=Array.isArray(row) ? row : [];
@@ -75,7 +77,7 @@
     }
     el("gross").textContent=money.format(gross);
     el("balance").textContent=money.format(Math.round(net*100)/100);
-    el("balanceDirection").textContent=net>0.005 ? "Popke moet Janne betalen" : net<-.005 ? "Janne moet Popke betalen" : "Geen openstaand saldo op ingevulde richtingen";
+    el("balanceDirection").textContent=net>0.005 ? "Popke moet Janne betalen" : net<-.005 ? "Janne moet Popke betalen" : "Geen openstaand saldo";
     el("incomplete").textContent=String(incomplete);
     el("count").textContent="("+records.length+")";
     const q=el("search").value.toLocaleLowerCase("nl").trim();
@@ -120,8 +122,9 @@
     const r=records.find(x=>x.rowNumber===row);if(!r)return;
     editing={...r};
     el("date").value=r.date;el("description").value=r.description;
-    el("from").value=["Janne","Popke"].includes(r.from)?r.from:"";
-    el("to").value=["Janne","Popke"].includes(r.to)?r.to:"";
+    const defaultDirection=Number.isFinite(r.amount) && !r.from && !r.to;
+    el("from").value=defaultDirection?"Janne":["Janne","Popke"].includes(r.from)?r.from:"";
+    el("to").value=defaultDirection?"Popke":["Janne","Popke"].includes(r.to)?r.to:"";
     el("amount").value=Number.isFinite(r.amount)?r.amount.toFixed(2).replace(".",","):r.raw;
     el("editorHeading").textContent="Rij "+row+" bewerken";
     el("saveEntry").textContent="Wijzigingen opslaan";el("cancelEdit").hidden=false;
@@ -171,7 +174,7 @@
     if(busy)return;
     setBusy(true);say("Bezig met ophalen uit Google Sheets…");
     try{
-      const result=await api(rangeValueUrl("C1:G"+MAX_ROW)+"?valueRenderOption=FORMATTED_VALUE");
+      const result=await api(rangeValueUrl("C1:G")+"?valueRenderOption=FORMATTED_VALUE");
       const input=result.values||[];
       // Google Sheets may omit trailing blank rows; internal blank rows remain [].
       records=input.map((x,i)=>rowFromValues(x,i+1)).filter(x=>x && x.rowNumber>1);
@@ -230,7 +233,8 @@
     const amount=parseMoney(el("amount").value);
     if(!description){say("Vul een omschrijving in.","error");return;}
     if(!Number.isFinite(amount)){say("Vul een geldig bedrag in.","error");return;}
-    if(from && to && from===to){say("Betaler en begunstigde kunnen niet dezelfde persoon zijn.","error");return;}
+    if(!from || !to){say("Kies wie heeft betaald en voor of aan wie.","error");return;}
+    if(from===to){say("Betaler en begunstigde kunnen niet dezelfde persoon zijn.","error");return;}
     const values=[[date,description,from,to,amount]];
     setBusy(true);
     try{
