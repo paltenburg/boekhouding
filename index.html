@@ -14,7 +14,7 @@
 <body>
 <main>
   <header class="top">
-    <div><p class="eyebrow">Janne &amp; Popke</p><h1>Boekhouding</h1><p class="sub">Jullie bestaande Google Sheet als enige bron.</p></div>
+    <div><p class="eyebrow">Janne &amp; Popke</p><h1>Boekhouding</h1><p class="sub">Jannes tegoed bij Popke.</p></div>
     <div class="top-actions">
       <span id="authState" class="auth-state">Niet ingelogd</span>
       <button id="connect" class="primary" type="button">Inloggen met Google</button>
@@ -38,7 +38,7 @@
 
   <section id="workspace" hidden>
     <div class="stats">
-      <div class="panel"><div class="stat-label">Te verrekenen</div><div class="stat-value" id="balance">€ 0,00</div><div class="stat-note" id="balanceDirection">Geen bekende richting</div></div>
+      <div class="panel"><div class="stat-label">Tegoed Janne bij Popke</div><div class="stat-value" id="balance">€ 0,00</div><div class="stat-note" id="balanceDirection">Saldo nog niet berekend</div></div>
       <div class="panel"><div class="stat-label">Totaal bedragen</div><div class="stat-value" id="gross">€ 0,00</div><div class="stat-note">Inclusief posten zonder richting</div></div>
       <div class="panel"><div class="stat-label">Zonder richting</div><div class="stat-value" id="incomplete">0</div><div class="stat-note">Niet meegenomen in verrekening</div></div>
     </div>
@@ -49,11 +49,11 @@
           <label>Datum <input id="date" type="text" placeholder="2026-11-04 of 2026-11" maxlength="30"></label>
           <label>Omschrijving <input id="description" type="text" required maxlength="240" placeholder="Bijvoorbeeld: Boodschappen"></label>
           <div class="pair">
-            <label>Van <select id="from"><option value="">Niet ingevuld</option><option>Janne</option><option>Popke</option></select></label>
-            <label>Naar <select id="to"><option value="">Niet ingevuld</option><option>Janne</option><option>Popke</option></select></label>
+            <label>Betaald door <select id="from"><option value="">Niet ingevuld</option><option selected>Janne</option><option>Popke</option></select></label>
+            <label>Voor / aan <select id="to"><option value="">Niet ingevuld</option><option>Janne</option><option selected>Popke</option></select></label>
           </div>
           <label>Bedrag (€) <input id="amount" type="text" required inputmode="decimal" placeholder="25,00"></label>
-          <p class="hint">De richting komt overeen met de bestaande kolommen ‘Van’ en ‘Naar’. Onbekende richtingen worden niet geraden.</p>
+          <p class="hint">Janne betaalt voor Popke: tegoed stijgt. Popke betaalt aan Janne terug of betaalt voor Janne: tegoed daalt. Onbekende richtingen tellen niet mee.</p>
           <div class="row"><button class="primary" id="saveEntry" type="submit">Toevoegen</button><button id="cancelEdit" type="button" hidden>Annuleren</button></div>
         </form>
       </section>
