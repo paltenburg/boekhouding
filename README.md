@@ -33,15 +33,15 @@ Geen client secret opnemen in GitHub. Er worden geen toegangstokens in localStor
 
 ## Functionaliteit en beperkingen
 
-- Leest bestaande posten uit Sheet1!C1:G999 (kolommen Datum, Omschrijving, Van, Naar, Bedrag).
-- Toont Jannes tegoed bij Popke als getekend saldo: Janne betaalt voor Popke (Van=Janne, Naar=Popke) verhoogt het tegoed; Popke betaalt aan/voor Janne (Van=Popke, Naar=Janne) verlaagt het tegoed. Positief betekent dat Popke Janne moet betalen. Nieuwe posten staan standaard op Janne voor Popke. Ontbrekende richting telt niet mee in het saldo.
+- Leest bestaande posten uit Sheet1!C1:G (kolommen Datum, Omschrijving, Van, Naar, Bedrag).
+- Toont Jannes tegoed bij Popke als getekend saldo: Janne betaalt voor Popke (Van=Janne, Naar=Popke) verhoogt het tegoed; Popke betaalt aan/voor Janne (Van=Popke, Naar=Janne) verlaagt het tegoed. Positief betekent dat Popke Janne moet betalen. Nieuwe posten staan standaard op Janne voor Popke. Bestaande bedragen zonder beide richtingsvelden tellen eveneens als door Janne voorgeschoten. Tegenstrijdige of gedeeltelijk ingevulde richtingen en ongeldige bedragen worden uitgesloten. Nieuwe boekingen vereisen een geldige richting.
 - Bewerkt uitsluitend de betreffende rij in C:G. De bestaande totaalformule in kolom B blijft intact.
 - Voegt nieuwe regels atomair toe via spreadsheets.batchUpdate/appendCells, met lege A:B-cellen en de vijf gegevensvelden exact in C:G. Geen table-autodetectie door values.append. Nieuwe bedragen krijgen valutaopmaak.
 - Een rij verwijderen wist C:G zonder de overige rijen te verschuiven; bestaande celdata in deze kolommen gaat dan verloren.
 - Controleert vóór een wijziging of de rij sinds het laatste ophalen is veranderd. Gelijktijdige wijzigingen binnen de tijd tussen controle en schrijven zijn nog niet transactioneel beveiligd.
 - Geen lokale kopie van uitgaven, offline modus, server, automatische achtergrondsynchronisatie of herstelgeschiedenis binnen de app. Google Sheets heeft wel eigen versiegeschiedenis.
 - De app bewaart de OAuth-access token alleen tijdens de geopende browsersessie en vraagt opnieuw toestemming na afloop. Token blijft in JavaScript-geheugen.
-- De tabbladnaam Sheet1 en maximale bereikrij 999 zijn voorlopig op de huidige spreadsheet afgestemd.
+- De tabbladnaam Sheet1 is op de huidige spreadsheet afgestemd. De app leest alle rijen in C:G.
 
 ## Ontwikkeling
 
